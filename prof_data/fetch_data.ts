@@ -16,7 +16,8 @@ let UNI_LIST = [
 // accepts only 1 parameter
 // which is the name of the college of interest
 async function main() {
-   const rmp_instance = new RateMyProfessor("University of Toronto at Scarborough");
+    console.log("hii");
+   let rmp_instance = new RateMyProfessor("University of Toronto at Scarborough");
 
     // let list_of_professors = await rmp_instance.get_professor_list();
     // // console.log(list_of_professors);
@@ -24,10 +25,12 @@ async function main() {
     let prof_list = []
 
     for (let uni in UNI_LIST){
-        const rmp_instance = new RateMyProfessor("University of Toronto at Scarborough");
+        console.log("uni:");
+        console.log(uni);
+        rmp_instance = new RateMyProfessor(uni);
         prof_list.push(await rmp_instance.get_professor_list());
     }
-    let prof_json = JSON.stringify(prof_list)
+    let prof_json = JSON.stringify(prof_list);
     console.log(prof_json);
     // console.log
     return prof_json;
