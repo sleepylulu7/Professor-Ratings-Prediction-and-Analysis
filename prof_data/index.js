@@ -63,26 +63,26 @@ async function collect_features(rmp_instance, prof_name) {
         year: get_year(ratings) ?? "unknown",
 
         // Important Features
-        avg_grade: average(ratings.map(rating => numeric_grades[rating.student_grade]).filter(val => val)),
+        avg_grade: average(ratings.map(rating => numeric_grades[rating.student_grade]).filter(val => val)) ?? "unknown",
         attendance_required: mode(ratings.map(rating => rating.attendance_status)) == "mandatory" ? 1 : 0,
         textbook_required: mode(ratings.map(rating => rating.textbook_use > 0)) ? 1 : 0,
         online: mode(ratings.map(rating => rating.is_online)) ? 1 : 0,
         difficulty: average(ratings.map(rating => rating.difficulty_rating)),
         //clarity: average(ratings.map(rating => rating.clarity_rating)),
-        group_projects: has_tag(ratings, "Group projects"),
-        pop_quizzes: has_tag(ratings, "Beware of pop quizzes"),
-        homework_heavy: has_tag(ratings, "Lots of homework"),
-        lecture_heavy: has_tag(ratings, "Lecture heavy"),
-        test_heavy: has_tag(ratings, "Test heavy"),
-        accessible: has_tag(ratings, "Accessible outside class"),
-        gives_feedback: has_tag(ratings, "Gives good feedback"),
+        group_projects: has_tag(ratings, "Group projects") ? 1 : 0,
+        pop_quizzes: has_tag(ratings, "Beware of pop quizzes") ? 1 : 0,
+        homework_heavy: has_tag(ratings, "Lots of homework") ? 1 : 0,
+        lecture_heavy: has_tag(ratings, "Lecture heavy") ? 1 : 0,
+        test_heavy: has_tag(ratings, "Test heavy") ? 1 : 0,
+        accessible: has_tag(ratings, "Accessible outside class") ? 1 : 0,
+        gives_feedback: has_tag(ratings, "Gives good feedback") ? 1 : 0,
 
         // Data scaling parameters
         reviews: ratings.length,
 
         // Target Variables
         avg_rating: prof_info.avgRating ?? "unknown", // this value is required
-        avg_wta: prof_info.wouldTakeAgainPercent ?? 70 // default to near average would take again percentage (68.7384)
+        avg_wta: prof_info.wouldTakeAgainPercent ?? "unknown"
     }
 };
 
