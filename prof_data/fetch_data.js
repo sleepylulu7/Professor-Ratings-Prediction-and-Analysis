@@ -2,6 +2,19 @@ import { RateMyProfessor } from "rate-my-professor-api-ts";
 import { mode, average } from "./util.js";
 import * as fs from "fs";
 
+let UNI_LIST = [
+    "University of Toronto at Scarborough",
+    "University of Toronto at Missisauga",
+    "University of Toronto - St. George Campus",
+    "Toronto Metropolitan University",
+    "York University",
+    "McMaster University",
+    "Western University",
+    "University of Waterloo",
+    "Carleton University",
+    "Queen's University"
+];
+
 const numeric_grades = {
     "A+": 95, "A": 87, "A-": 83,
     "B+": 78, "B": 74.5, "B-": 71,
@@ -118,7 +131,9 @@ async function get_ratings_at(rmp_instance, university, list_of_ratings, limit=1
     const rmp_instance = new RateMyProfessor();
 
     const list_of_ratings = {};
-    await get_ratings_at(rmp_instance, "University of Toronto at Scarborough", list_of_ratings)
+    for (const uni of UNI_LIST) {
+        await get_ratings_at(rmp_instance, uni, list_of_ratings);
+    }
     // console.log(list_of_ratings)
 
     fs.writeFile("prof_data/ratings_by_prof.json", JSON.stringify(list_of_ratings), (err) => {
