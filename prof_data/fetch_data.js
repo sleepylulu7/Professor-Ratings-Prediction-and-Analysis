@@ -12,7 +12,7 @@ let UNI_LIST = [
     "Western University",
     "University of Waterloo",
     "Carleton University",
-    "Queen's University"
+    "Queen's University at Kingston"
 ];
 
 const numeric_grades = {
@@ -70,8 +70,8 @@ async function collect_features(rmp_instance, prof_name) {
 
     return {
         // Fixed Features
-        department: prof_info.department,
-        college: prof_info.school.name,
+        department: prof_info.department ?? "unknown",
+        college: prof_info.school?.name ?? "unknown",
         gender: get_gender(ratings) ?? "unknown",
         year: get_year(ratings) ?? "unknown",
 
@@ -103,6 +103,8 @@ async function collect_features(rmp_instance, prof_name) {
 function filter_datapoint(professor) {
     if (!(professor.reviews > 0)) return true;
     if (professor.avg_rating == "unknown") return true;
+    if (professor.avg_rating == 0) return true;
+    if (professor.college == "unknown") return true;
     return false;
 }
 
@@ -112,12 +114,17 @@ async function get_ratings_at(rmp_instance, university, list_of_ratings, limit=1
     let list_of_professors = await rmp_instance.get_professor_list();
 
     for (const prof of list_of_professors) {
-        if (--limit<0) break;
+        if (--limit < 0) break;
         const features = await collect_features(rmp_instance, prof.name);
-        if (filter_datapoint(features)) continue;
+        if (filter_datapoint(features)) {
+            console.log(features)
+            continue;
+        }
         list_of_ratings[prof.name] = features
     }
 }
+
+// const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 
 (async function main() {
@@ -133,6 +140,8 @@ async function get_ratings_at(rmp_instance, university, list_of_ratings, limit=1
     const list_of_ratings = {};
     for (const uni of UNI_LIST) {
         await get_ratings_at(rmp_instance, uni, list_of_ratings);
+
+        // await sleep(100000); // sleep to avoid api query limits
     }
     // console.log(list_of_ratings)
 
