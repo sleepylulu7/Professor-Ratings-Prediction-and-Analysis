@@ -25,7 +25,8 @@ def graph_data(x: np.ndarray | list, *y: np.ndarray | list, xlabel: str = "Hyper
     plt.xlabel(xlabel)
     plt.ylabel(ylabel)
     plt.title(title)
-    plt.legend()
+    if len(y) > 1:
+        plt.legend()
     plt.show()
 
 def scale_min_max(X_train: np.ndarray, X_test: np.ndarray | None = None):
@@ -59,11 +60,11 @@ json_data:
     textbook_required:      binary
 """
 
-X_COLUMNS = [
+X_COLUMNS = {
     'avg_grade',
     'difficulty',
-    # 'college',
-    # 'department',
+    'college',
+    'department',
     'gender',
     'year',
     'accessible',
@@ -76,20 +77,20 @@ X_COLUMNS = [
     'pop_quizzes',
     'test_heavy',
     'textbook_required'
-]
-Y_COLUMNS = [
+}
+Y_COLUMNS = {
     'avg_rating'
-]
+}
 
-def read_from_json(path: str, y_cols: list[str] = Y_COLUMNS, x_cols: list[str] = X_COLUMNS) -> tuple[pd.DataFrame, pd.DataFrame]:
-    df = pd.read_json(path, orient="index")
+def read_from_json(path: str, y_cols: list[str] | set[str] = Y_COLUMNS, x_cols: list[str] | set[str] = X_COLUMNS, samples: int = 500) -> tuple[pd.DataFrame, pd.DataFrame]:
+    df = pd.read_json(path, orient="index").sample(n=samples, random_state=SEED)
     
     df['gender'] = df['gender'].map({"F": 0, "unknown": 1, "M": 2})
     df['year'] = df['year'].replace("unknown", 1)
     df['avg_grade'] = df['avg_grade'].replace("unknown", 83.46088)  # default to near average grade (83.46088)
     df['avg_wta'] = df['avg_wta'].replace("unknown", 68.7384)  # default to near average would take again percentage (68.7384)
     
-    return df[x_cols], df[y_cols]
+    return df[list(x_cols)], df[list(y_cols)]
 
 
 """
