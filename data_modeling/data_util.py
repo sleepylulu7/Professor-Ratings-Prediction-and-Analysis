@@ -125,8 +125,8 @@ def map_features(train: pd.DataFrame, test: pd.DataFrame) -> pd.DataFrame | tupl
         
         vec_cols = [f"{feature}_{word}" for word in vectorizer.get_feature_names_out()]
     
-        train = pd.concat([train.drop(feature, axis=1), pd.DataFrame.sparse.from_spmatrix(train_vec, columns=vec_cols, index=train.index)], axis=1)
-        test = pd.concat([test.drop(feature, axis=1), pd.DataFrame.sparse.from_spmatrix(test_vec, columns=vec_cols, index=test.index)], axis=1)
+        train = pd.concat([train.drop(feature, axis=1), pd.DataFrame(train_vec.toarray(), columns=vec_cols, index=train.index)], axis=1)
+        test = pd.concat([test.drop(feature, axis=1), pd.DataFrame(test_vec.toarray(), columns=vec_cols, index=test.index)], axis=1)
     
     # Encode the college string using One Hot
     for feature in str_encode_features:
@@ -138,8 +138,8 @@ def map_features(train: pd.DataFrame, test: pd.DataFrame) -> pd.DataFrame | tupl
         
         vec_cols = [feature_name.replace(' ', '') for feature_name in encoder.get_feature_names_out()]
         
-        train = pd.concat([train.drop(feature, axis=1), pd.DataFrame.sparse.from_spmatrix(train_vec, columns=vec_cols, index=train.index), ], axis=1)
-        test = pd.concat([test.drop(feature, axis=1), pd.DataFrame.sparse.from_spmatrix(test_vec, columns=vec_cols, index=test.index)], axis=1)
+        train = pd.concat([train.drop(feature, axis=1), pd.DataFrame(train_vec.toarray(), columns=vec_cols, index=train.index)], axis=1)
+        test = pd.concat([test.drop(feature, axis=1), pd.DataFrame(test_vec.toarray(), columns=vec_cols, index=test.index)], axis=1)
     
     return train, test
 
