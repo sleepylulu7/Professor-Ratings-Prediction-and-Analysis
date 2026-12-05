@@ -57,21 +57,6 @@ def visualize_data(df: pd.DataFrame) -> None:
     plt.tight_layout()
     plt.show()
 
-    # violinplots of teaching style vs target
-    fig, axes = plt.subplots(1, 3, figsize=(12, 5))
-    fig.suptitle("Teaching Style vs Average Rating", fontsize=16)
-
-    for i, feature in enumerate(["lecture_heavy", "test_heavy", "gives_feedback"]):
-        sns.violinplot(x=df[feature], y=df["avg_rating"], ax=axes[i])
-        axes[i].set_xticks([0, 1])
-        axes[i].set_xticklabels(["No", "Yes"])
-        axes[i].set_xlabel(to_title(feature))
-        axes[i].set_ylabel("Average Rating")
-        axes[i].set_title(to_title(feature) + " vs Average Rating")
-
-    plt.tight_layout()
-    plt.show()
-
     # horizontal histograms of lecture heavy and test heavy vs target
     fig, axes = plt.subplots(1, 3, figsize=(15, 6))
     fig.suptitle("Teaching Style vs Average Rating", fontsize=16)
