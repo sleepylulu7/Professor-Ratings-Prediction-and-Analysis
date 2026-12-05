@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 
 import data_util as util
-from data_model import L2FLinearRegression, NaiveBayes, PolynomialRegression, KNNRegression, ProfModel
+from data_model import L2FLinearRegression, PolynomialRegression, KNNRegression, ProfModel
 
 import time
 
@@ -16,7 +16,6 @@ DATA_DIR = "prof_data/ratings_by_prof.json"
 
 # List of models of the form (Model, hyperparameter, hyperparameter values to test)
 MODELS: list[tuple[Any[ProfModel], dict[str, list[Any]]]] = [
-    (NaiveBayes, {"var_smoothing": [1e-9, 2e-9, 3e-9]}),
     (PolynomialRegression, {"degree": [1, 2, 3]}),
     (KNNRegression, {"k": [1, 3, 5, 10, 15, 20, 25, 40, 65, 85, 125]}),
     (L2FLinearRegression, {"l2_coef": [0.0001, 0.001, 0.01, 0.1, 0.2, 0.5, 0.7, 1, 2, 3]}),
