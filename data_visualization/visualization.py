@@ -45,7 +45,7 @@ def visualize_data(df: pd.DataFrame) -> None:
 
     # scatter plots of difficulty and avg_grade vs avg_rating
     fig, axes = plt.subplots(1, 2, figsize=(15, 6))
-    fig.suptitle("Teaching Style vs Average Rating", fontsize=16)
+    fig.suptitle("Difficulty and Avg Grade vs Avg Rating", fontsize=16)
 
     for i, feature in enumerate(["difficulty", "avg_grade"]):
         x = df[feature]
@@ -79,7 +79,7 @@ def visualize_data(df: pd.DataFrame) -> None:
         axes[k].set_xlabel(to_title(feature))
         axes[k].set_ylabel("Average Rating")
         axes[k].legend()
-        fig.suptitle("Difficulty and Average Grade vs Average Rating", fontsize=16)
+        fig.suptitle("Teaching Style vs Avg Rating", fontsize=16)
 
     plt.tight_layout()
     plt.show()
