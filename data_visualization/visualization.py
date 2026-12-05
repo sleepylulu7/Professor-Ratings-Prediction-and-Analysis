@@ -57,10 +57,10 @@ def visualize_data(df: pd.DataFrame) -> None:
     plt.tight_layout()
     plt.show()
 
-    # horizontal histograms of lecture heavy and test heavy vs target
+    # horizontal histograms of course structure features vs target
     fig, axes = plt.subplots(1, 3, figsize=(15, 6))
-    fig.suptitle("Teaching Style vs Average Rating", fontsize=16)
-    for k, feature in enumerate(["lecture_heavy", "test_heavy", "gives_feedback"]):
+    fig.suptitle("Course Structure vs Average Rating", fontsize=16)
+    for k, feature in enumerate(["lecture_heavy", "test_heavy", "homework_heavy"]):
         ratings_feature = df[df[feature] == 1]["avg_rating"]
         ratings_not_feature = df[df[feature] == 0]["avg_rating"]
 
@@ -79,8 +79,35 @@ def visualize_data(df: pd.DataFrame) -> None:
         axes[k].set_xlabel(to_title(feature))
         axes[k].set_ylabel("Average Rating")
         axes[k].legend()
-        fig.suptitle("Teaching Style vs Avg Rating", fontsize=16)
+        fig.suptitle("Course Structure vs Avg Rating", fontsize=16)
 
+    plt.tight_layout()
+    plt.show()
+
+    # horizontal histograms of instructor support features vs target
+    fig, axes = plt.subplots(1, 2, figsize=(15, 6))
+    fig.suptitle("Instructor Support vs Average Rating", fontsize=16)
+    for k, feature in enumerate(["accessible", "gives_feedback"]):
+        ratings_feature = df[df[feature] == 1]["avg_rating"]
+        ratings_not_feature = df[df[feature] == 0]["avg_rating"]
+    
+        bins = np.arange(1,5.1,0.5)
+    
+        hist_feature = np.histogram(ratings_feature, bins)[0] / len(ratings_feature)
+        hist_not_feature = np.histogram(ratings_not_feature, bins)[0]  / len(ratings_not_feature)
+    
+        # plot the bars
+        axes[k].set_title(to_title(feature) + " vs Average Rating")
+        axes[k].barh(bins[:-1], -hist_feature, height = 0.5, edgecolor="black", align = "center", label = "Yes")
+        axes[k].barh(bins[:-1], hist_not_feature, height = 0.5, edgecolor="black", align = "center", label = "No")
+        axes[k].set_xlim(-0.5,0.5)
+        axes[k].set_xticks(np.arange(-0.5,0.6,0.1))
+        axes[k].set_xticklabels([str(i) + "%" for i in abs(np.arange(-50,60,10))])
+        axes[k].set_xlabel(to_title(feature))
+        axes[k].set_ylabel("Average Rating")
+        axes[k].legend()
+        fig.suptitle("Instructor Support vs Avg Rating", fontsize=16)
+    
     plt.tight_layout()
     plt.show()
         
