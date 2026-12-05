@@ -9,14 +9,14 @@ def load_data() -> pd.DataFrame:
 
     df = pd.read_json(path, orient="index")
 
-    df["year"] = pd.to_numeric(df["year"], errors="coerce") # remove unknowns nulls and letter years
-
     df = df[df["avg_wta"] >= 0]
     df = df[df["avg_rating"] > 0]
+    
+    df['gender'] = df['gender'].map({"F": 0, "unknown": 1, "M": 2})
+    df['year'] = df['year'].replace("unknown", 1)
+    df['avg_grade'] = df['avg_grade'].replace("unknown", 83.46088)  # default to near average grade (83.46088)
 
-    df["is_male"] = df["gender"].map({"M": 1, "F": 0})
-
-    return df.drop(columns=["college", "department", "gender"]).astype(float)
+    return df.drop(columns=["college", "department"]).astype(float)
 
 
 def to_title(s):
