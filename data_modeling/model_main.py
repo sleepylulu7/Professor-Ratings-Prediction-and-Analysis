@@ -18,8 +18,7 @@ DATA_DIR = "prof_data/ratings_by_prof.json"
 MODELS: list[tuple[Any[ProfModel], dict[str, list[Any]]]] = [
     (PolynomialRegression, {"degree": [1, 2, 3]}),
     (KNNRegression, {"k": [1, 3, 5, 10, 15, 20, 25, 40, 65, 85, 125]}),
-    (L2FLinearRegression, {"l2_coef": [0.0001, 0.001, 0.01, 0.1, 0.2, 0.5, 0.7, 1, 2, 3]}),
-    (KNNRegression, {"k": [1, 3, 5, 10, 15, 20, 25, 40, 65, 85, 125], "cv_folds": [5, 10, 15]}),
+    (L2FLinearRegression, {"l2_coef": [0.0001, 0.001, 0.01, 0.1, 0.2, 0.5, 0.7, 1, 2, 3]})
 ]
 
 def test_models():
