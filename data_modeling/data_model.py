@@ -70,6 +70,10 @@ class ProfModel():
         
         Use `graph=True` to visualize the hyperparameter to the error in a line graph.
         """
+        # print("hp_name:")
+        # print(hp_name)
+        # print("values:")
+        # print(values)
         
         # Collect all the errors for each given value of the hp.
         errors = []

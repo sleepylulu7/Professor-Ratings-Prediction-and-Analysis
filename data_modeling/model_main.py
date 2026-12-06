@@ -37,9 +37,35 @@ def test_models():
     for Model, hps in MODELS:
         error, optimal_hp = Model().optimize(hps.copy(), X_train_scaled.to_numpy(), X_test_scaled.to_numpy(), y_train.to_numpy().ravel(), y_test.to_numpy())
         print(f"{Model.__name__}: {optimal_hp} is optimal with error = {error}.")
-    
+
+def get_train_test():
+    #Fetch and return X_train_scaled, X_test_scaled, y_train, and y_test data from the directory.
+
+    X, y = util.read_from_json(DATA_DIR, samples=800)   # If we want to increase this without performance issues, we can use `x_cols=util.X_COLUMNS-{'department'}`
+    X_train, X_test, y_train, y_test = util.split_data(X, y)
+        
+    X_train_scaled, X_test_scaled = util.map_features(X_train, X_test)
+        
+    # Satisfy python type checking
+    assert isinstance(X_train_scaled, pd.DataFrame) and isinstance(X_test_scaled, pd.DataFrame), "Error mapping features."
+
+    return X_train_scaled, X_test_scaled, y_train, y_test
+
+def visualise_model_performance():
+    X_train_scaled, X_test_scaled, y_train, y_test = get_train_test()
+
+    for Model, hps in MODELS:
+        # extract hp name and values
+        hp_name = list(hps.keys())[0]
+        hp_values = hps[hp_name]
+
+        #for each model, generate performance-vs-hyperparameter graph
+        Model().optimize_hp(hp_name, hp_values, X_train_scaled.to_numpy(), X_test_scaled.to_numpy(), y_train.to_numpy().ravel(), y_test.to_numpy(), 
+                          graph=True)
+
 
 if __name__ == "__main__":
     start_time = time.time()
-    test_models()
+    # test_models()
+    visualise_model_performance()
     print(f"Finished in {time.time() - start_time} seconds.")
