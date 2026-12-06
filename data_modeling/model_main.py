@@ -11,7 +11,7 @@ from data_model import L2FLinearRegression, PolynomialRegression, KNNRegression,
 
 import time
 
-DATA_DIR = "../prof_data/ratings_by_prof.json"
+DATA_DIR = "prof_data/ratings_by_prof.json"
 
 # List of models of the form (Model, hyperparameter, hyperparameter values to test)
 MODELS: list[tuple[Any[ProfModel], dict[str, list[Any]]]] = [
