@@ -53,6 +53,7 @@ class ProfModel():
             return self.__class__(**fixed_hps).train(X_train, y_train).get_error(X_test, y_test), fixed_hps
         
         # Iterate through the next hp in `hp` and get the smallest error using recursion.
+        
         next_hp = list(hp)[0]
         errors = []
         for value in hp.pop(next_hp):
@@ -192,7 +193,7 @@ class SVMRegression(ProfModel):
     
     model: SVR
     
-    def __init__(self, C: int = 5):
+    def __init__(self, C: int = 1):
         self.model = SVR(kernel="linear", C=C)
     
     def train(self, X_train: np.ndarray, y_train: np.ndarray) -> KNNRegression:

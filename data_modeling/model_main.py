@@ -7,18 +7,19 @@ import numpy as np
 import pandas as pd
 
 import data_util as util
-from data_model import L2FLinearRegression, PolynomialRegression, KNNRegression, ProfModel
+from data_model import L2FLinearRegression, PolynomialRegression, KNNRegression, SVMRegression, ProfModel
 
 import time
 
-DATA_DIR = "prof_data/ratings_by_prof.json"
-
+DATA_DIR = "../prof_data/ratings_by_prof.json"
 
 # List of models of the form (Model, hyperparameter, hyperparameter values to test)
 MODELS: list[tuple[Any[ProfModel], dict[str, list[Any]]]] = [
     (PolynomialRegression, {"degree": [1, 2, 3]}),
     (KNNRegression, {"k": [1, 3, 5, 10, 15, 20, 25, 40, 65, 85, 125]}),
-    (L2FLinearRegression, {"l2_coef": [0.0001, 0.001, 0.01, 0.1, 0.2, 0.5, 0.7, 1, 2, 3]})
+    (L2FLinearRegression, {"l2_coef": [0.0001, 0.001, 0.01, 0.1, 0.2, 0.5, 0.7, 1, 2, 3]}),
+    (SVMRegression, {"C": [0.00501187, 0.00647308, 0.00836031, 0.01079775, 0.01394583,
+       0.01801174, 0.02326305, 0.03004539, 0.03880511, 0.05011872]}) #source: np.logspace(-2.3, -1.3, 10) from https://scikit-learn.org/stable/auto_examples/svm/plot_svm_scale_c.html#sphx-glr-auto-examples-svm-plot-svm-scale-c-py
 ]
 
 def test_models():
