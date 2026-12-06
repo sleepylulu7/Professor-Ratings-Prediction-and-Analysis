@@ -17,6 +17,7 @@ from sklearn.naive_bayes import GaussianNB
 
 from sklearn.preprocessing import PolynomialFeatures
 from sklearn.linear_model import LinearRegression, Ridge, RidgeCV
+from sklearn.svm import SVR
 from sklearn.pipeline import Pipeline
 
 
@@ -187,4 +188,16 @@ class L2FLinearRegression(ProfModel):
     def predict(self, X_test: np.ndarray) -> np.ndarray:
         return self.model.predict(X_test)
     
+class SVMRegression(ProfModel):
     
+    model: SVR
+    
+    def __init__(self, C: int = 5):
+        self.model = SVR(kernel="linear", C=C)
+    
+    def train(self, X_train: np.ndarray, y_train: np.ndarray) -> KNNRegression:
+        self.model.fit(X_train, y_train)
+        return self
+    
+    def predict(self, X_test: np.ndarray) -> np.ndarray:
+        return self.model.predict(X_test)
