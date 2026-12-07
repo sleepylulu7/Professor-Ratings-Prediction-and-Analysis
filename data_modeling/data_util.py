@@ -20,13 +20,31 @@ def split_data(X: pd.DataFrame, y: pd.DataFrame, test_ratio: float = 0.2) -> lis
     return train_test_split(X, y, test_size=test_ratio, random_state=SEED)
 
 def graph_data(x: np.ndarray | list, *y: np.ndarray | list, xlabel: str = "Hyperparameter", ylabel: str = "Error", labels: list[str] = [], title: str = "Hyperparameter Vs Error"):
-    for i in range(len(y)):
-        plt.plot(x, y[i], color=['b', 'g', 'r', 'y', 'p'][i % 5], label=labels[i] if i < len(labels) else f"Hyperparameter {i}")
+    # print("x:")
+    # print(x)
+
+    print("y:")
+    print(y)
+    print("y[0]:")
+    print(y[0])
+    # print("y[1]:")
+    # print(y[1])
+    print("labels:")
+    print(labels)
+
+    y = y[0]
+
+    #where y is a c x p matrix, I think? c the number of different hps, p the number of pts per hp
+    # for i in range(len(y)):
+    #     print(i)
+    #     plt.plot(x, y[i], color=['b', 'g', 'r', 'y', 'p'][i % 5], label=labels[i] if i < len(labels) else f"Hyperparameter {i}")
+    plt.plot(x, y,  label=labels)
     plt.xlabel(xlabel)
     plt.ylabel(ylabel)
     plt.title(title)
-    if len(y) > 1:
-        plt.legend()
+    # if len(y) > 1:
+    #     plt.legend()
+    plt.legend()
     plt.show()
 
 def scale_min_max(X_train: np.ndarray, X_test: np.ndarray | None = None):

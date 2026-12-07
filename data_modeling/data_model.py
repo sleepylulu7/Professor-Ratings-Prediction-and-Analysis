@@ -70,19 +70,18 @@ class ProfModel():
         
         Use `graph=True` to visualize the hyperparameter to the error in a line graph.
         """
-        # print("hp_name:")
-        # print(hp_name)
-        # print("values:")
-        # print(values)
-        
+               
         # Collect all the errors for each given value of the hp.
         errors = []
         for value in values:
             model = self.__class__(**{hp_name: value})
-            errors.append([model.train(X_train, y_train).get_error(X_test, y_test), value])
+            model = model.train(X_train, y_train)
+            train_error = model.get_error(X_train, y_train)
+            test_error = model.get_error(X_test, y_test)
+            errors.append([train_error, test_error])
             
         if graph:
-            util.graph_data(values, errors, xlabel=hp_name, title=f"{self.__class__.__name__} Hyperparameters")
+            util.graph_data(values, errors, xlabel=hp_name, title=f"{self.__class__.__name__} Hyperparameters", labels=["train error", "test error"])
             
         # Return the best value based on the error. Matching errors will return the smaller hyperparameter
         return min(errors)
