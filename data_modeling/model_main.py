@@ -35,8 +35,21 @@ def test_models():
     
     # Iterate through MODELS and its hyperparameters
     for Model, hps in MODELS:
-        error, optimal_hp = Model().optimize(hps.copy(), X_train_scaled.to_numpy(), X_test_scaled.to_numpy(), y_train.to_numpy().ravel(), y_test.to_numpy())
+        X_tr = X_train_scaled.to_numpy()
+        X_te = X_test_scaled.to_numpy()
+        y_tr = y_train.to_numpy().ravel()
+        y_te = y_test.to_numpy().ravel()
+
+        error, optimal_hp = Model().optimize(hps.copy(), X_tr, X_te, y_tr, y_te)
+
+        best_model = Model(**optimal_hp)
+        best_model.train(X_tr, y_tr)
+
         print(f"{Model.__name__}: {optimal_hp} is optimal with error = {error}.")
+        print(f"MSE={best_model.get_error(X_te, y_te):.4f}, "
+              f"RMSE={best_model.get_rmse(X_te, y_te):.4f}, "
+              f"MAE={best_model.get_mae(X_te, y_te):.4f}")
+        print()
     
 
 if __name__ == "__main__":

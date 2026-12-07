@@ -11,9 +11,8 @@ from sklearn.neighbors import KNeighborsRegressor
 import data_util as util
 
 import numpy as np
-from sklearn.metrics import mean_squared_error
+from sklearn.metrics import mean_squared_error, mean_absolute_error
 
-from sklearn.naive_bayes import GaussianNB
 
 from sklearn.preprocessing import PolynomialFeatures
 from sklearn.linear_model import LinearRegression, Ridge, RidgeCV
@@ -34,6 +33,12 @@ class ProfModel():
     
     def get_error(self, X_test: np.ndarray, y_test: np.ndarray) -> float:
         return mean_squared_error(y_test, self.predict(X_test))
+
+    def get_rmse(self, X_test: np.ndarray, y_test: np.ndarray) -> float:
+        return float(np.sqrt(self.get_error(X_test, y_test)))
+
+    def get_mae(self, X_test: np.ndarray, y_test: np.ndarray) -> float:
+        return mean_absolute_error(y_test, self.predict(X_test))
     
     def optimize(self, hp: dict[str, list], X_train: np.ndarray, X_test: np.ndarray, y_train: np.ndarray, y_test: np.ndarray) -> tuple[float, Any]:
         """
@@ -82,26 +87,6 @@ class ProfModel():
             
         # Return the best value based on the error. Matching errors will return the smaller hyperparameter
         return min(errors)
-
-
-class NaiveBayes(ProfModel):
-    """
-    Categorical Naive Bayes
-    ---
-    Source credit goes to https://scikit-learn.org/stable/modules/naive_bayes.html.
-    """
-        
-    nb: GaussianNB
-    
-    def __init__(self, var_smoothing=1e-9):
-        self.nb = GaussianNB(var_smoothing=var_smoothing)
-    
-    def train(self, X_train: np.ndarray, y_train: np.ndarray) -> NaiveBayes:
-        self.nb.fit(X_train, util.convert_y_to_discrete(y_train))
-        return self
-    
-    def predict(self, X_test: np.ndarray) -> np.ndarray:
-        return self.nb.predict(X_test)
 
 class PolynomialRegression(ProfModel):
     """
