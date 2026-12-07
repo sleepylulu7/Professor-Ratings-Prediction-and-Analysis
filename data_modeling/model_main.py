@@ -45,7 +45,7 @@ def test_models():
         best_model = Model(**optimal_hp)
         best_model.train(X_tr, y_tr)
 
-        print(f"{Model.__name__}: {optimal_hp} is optimal with error = {error}.")
+        print(f"{Model.__name__}: {optimal_hp} is optimal for minimizing MSE.")
         print(f"MSE={best_model.get_error(X_te, y_te):.4f}, "
               f"RMSE={best_model.get_rmse(X_te, y_te):.4f}, "
               f"MAE={best_model.get_mae(X_te, y_te):.4f}")
