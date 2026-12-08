@@ -17,11 +17,11 @@ SAMPLES = 800
 
 # List of models of the form (Model, hyperparameter, hyperparameter values to test)
 MODELS: list[tuple[Any[ProfModel], dict[str, list[Any]]]] = [
-    (PolynomialRegression, {"degree": [1, 2, 3]}),
-    (KNNRegression, {"k": [1, 3, 5, 10, 15, 20, 25, 40, 65, 85, 125]}),
-    (L2FLinearRegression, {"l2_coef": [0.01, 0.1, 0.2, 0.5, 0.7, 1, 2, 3, 5, 7, 10, 20, 50]}),
-    (SVMRegression, {"C": [0.00501187, 0.00647308, 0.00836031, 0.01079775, 0.01394583,
-       0.01801174, 0.02326305, 0.03004539, 0.03880511, 0.05011872]}) #source: np.logspace(-2.3, -1.3, 10) from https://scikit-learn.org/stable/auto_examples/svm/plot_svm_scale_c.html#sphx-glr-auto-examples-svm-plot-svm-scale-c-py
+    # (PolynomialRegression, {"degree": [1, 2, 3]}),
+    # (KNNRegression, {"k": [1, 3, 5, 10, 15, 20, 25, 40, 65, 85, 125]}),
+    (L2FLinearRegression, {"l2_coef": [0.1, 0.2, 0.5, 0.7, 1, 2, 5, 7, 10, 20, 50, 70, 100, 200, 500]}),
+    # (SVMRegression, {"C": [0.00501187, 0.00647308, 0.00836031, 0.01079775, 0.01394583,
+    #    0.01801174, 0.02326305, 0.03004539, 0.03880511, 0.05011872]}) #source: np.logspace(-2.3, -1.3, 10) from https://scikit-learn.org/stable/auto_examples/svm/plot_svm_scale_c.html#sphx-glr-auto-examples-svm-plot-svm-scale-c-py
 ]
 
 def test_models():
@@ -72,6 +72,6 @@ def visualise_model_performance():
 
 if __name__ == "__main__":
     start_time = time.time()
-    test_models()
-    #visualise_model_performance()
+    # test_models()
+    visualise_model_performance()
     print(f"Finished in {time.time() - start_time} seconds.")
