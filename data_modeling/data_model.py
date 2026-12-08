@@ -11,7 +11,7 @@ from sklearn.neighbors import KNeighborsRegressor
 import data_util as util
 
 import numpy as np
-from sklearn.metrics import mean_squared_error
+from sklearn.metrics import mean_squared_error, root_mean_squared_error, mean_absolute_error
 
 from sklearn.naive_bayes import GaussianNB
 
@@ -34,6 +34,12 @@ class ProfModel():
     
     def get_error(self, X_test: np.ndarray, y_test: np.ndarray) -> float:
         return mean_squared_error(y_test, self.predict(X_test))
+
+    def get_rmse(self, X_test: np.ndarray, y_test: np.ndarray) -> float:
+        return root_mean_squared_error(y_test, self.predict(X_test))
+
+    def get_mae(self, X_test: np.ndarray, y_test: np.ndarray) -> float:
+        return mean_absolute_error(y_test, self.predict(X_test))
     
     def optimize(self, hp: dict[str, list], X_train: np.ndarray, X_test: np.ndarray, y_train: np.ndarray, y_test: np.ndarray) -> tuple[float, Any]:
         """
@@ -50,18 +56,24 @@ class ProfModel():
         
         # If no hps are left to iterate, we are done.
         if not hp:
-            return self.__class__(**fixed_hps).train(X_train, y_train).get_error(X_test, y_test), fixed_hps
+            trained_model = self.__class__(**fixed_hps).train(X_train, y_train)
+            mse_error = trained_model.get_error(X_test, y_test)
+            rmse_error = trained_model.get_rmse(X_test, y_test)
+            mae_error = trained_model.get_mae(X_test, y_test)
+            return mse_error, rmse_error, mae_error, fixed_hps
         
         # Iterate through the next hp in `hp` and get the smallest error using recursion.
         
         next_hp = list(hp)[0]
-        errors = []
+        mse_errors = []
+        # rmse_errors = []
+        # mae_errors = []
         for value in hp.pop(next_hp):
             fixed_hps[next_hp] = value
-            errors.append(self.optimize({**hp, **fixed_hps}, X_train, X_test, y_train, y_test))
+            mse_errors.append(self.optimize({**hp, **fixed_hps}, X_train, X_test, y_train, y_test))
         
         # Return the best value based on the error
-        return min(errors, key=itemgetter(0))
+        return min(mse_errors, key=itemgetter(0))
     
     def optimize_hp(self, hp_name: str, values: list, X_train: np.ndarray, X_test: np.ndarray, y_train: np.ndarray, y_test: np.ndarray, /, graph: bool = False) -> tuple[Any, float]:
         """
@@ -199,7 +211,7 @@ class SVMRegression(ProfModel):
     def __init__(self, C: int = 1):
         self.model = SVR(kernel="linear", C=C)
     
-    def train(self, X_train: np.ndarray, y_train: np.ndarray) -> KNNRegression:
+    def train(self, X_train: np.ndarray, y_train: np.ndarray) -> SVR:
         self.model.fit(X_train, y_train)
         return self
     

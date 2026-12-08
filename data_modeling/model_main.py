@@ -8,10 +8,12 @@ import pandas as pd
 
 import data_util as util
 from data_model import L2FLinearRegression, PolynomialRegression, KNNRegression, SVMRegression, ProfModel
+from sklearn.metrics import mean_squared_error, root_mean_squared_error, mean_absolute_error
 
 import time
 
 DATA_DIR = "../prof_data/ratings_by_prof.json"
+SAMPLES = 800
 
 # List of models of the form (Model, hyperparameter, hyperparameter values to test)
 MODELS: list[tuple[Any[ProfModel], dict[str, list[Any]]]] = [
@@ -25,7 +27,7 @@ MODELS: list[tuple[Any[ProfModel], dict[str, list[Any]]]] = [
 def test_models():
     
     # Retrieve and scale the data
-    X, y = util.read_from_json(DATA_DIR, samples=800)   # If we want to increase this without performance issues, we can use `x_cols=util.X_COLUMNS-{'department'}`
+    X, y = util.read_from_json(DATA_DIR, samples=SAMPLES)   # If we want to increase this without performance issues, we can use `x_cols=util.X_COLUMNS-{'department'}`
     X_train, X_test, y_train, y_test = util.split_data(X, y)
     
     X_train_scaled, X_test_scaled = util.map_features(X_train, X_test)
@@ -35,13 +37,17 @@ def test_models():
     
     # Iterate through MODELS and its hyperparameters
     for Model, hps in MODELS:
-        error, optimal_hp = Model().optimize(hps.copy(), X_train_scaled.to_numpy(), X_test_scaled.to_numpy(), y_train.to_numpy().ravel(), y_test.to_numpy())
-        print(f"{Model.__name__}: {optimal_hp} is optimal with error = {error}.")
+        mse, rmse, mae, optimal_hp = Model().optimize(hps.copy(), X_train_scaled.to_numpy(), X_test_scaled.to_numpy(), y_train.to_numpy().ravel(), y_test.to_numpy())
+        print(f"{Model.__name__}: {optimal_hp} is optimal.")
+        # mse = Model().get_error(X_test, y_test)
+        # rmse = Model().get_rmse(X_test, y_test)
+        # mae = Model().get_mae(X_test, y_test)
+        print(f"MSE = {mse}, RMSE = {rmse}, MAE = {mae}")
 
 def get_train_test():
     #Fetch and return X_train_scaled, X_test_scaled, y_train, and y_test data from the directory.
 
-    X, y = util.read_from_json(DATA_DIR, samples=800)   # If we want to increase this without performance issues, we can use `x_cols=util.X_COLUMNS-{'department'}`
+    X, y = util.read_from_json(DATA_DIR, samples=SAMPLES)   # If we want to increase this without performance issues, we can use `x_cols=util.X_COLUMNS-{'department'}`
     X_train, X_test, y_train, y_test = util.split_data(X, y)
         
     X_train_scaled, X_test_scaled = util.map_features(X_train, X_test)
@@ -66,6 +72,6 @@ def visualise_model_performance():
 
 if __name__ == "__main__":
     start_time = time.time()
-    # test_models()
-    visualise_model_performance()
+    test_models()
+    #visualise_model_performance()
     print(f"Finished in {time.time() - start_time} seconds.")
