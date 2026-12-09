@@ -20,13 +20,20 @@ def split_data(X: pd.DataFrame, y: pd.DataFrame, test_ratio: float = 0.2) -> lis
     return train_test_split(X, y, test_size=test_ratio, random_state=SEED)
 
 def graph_data(x: np.ndarray | list, *y: np.ndarray | list, xlabel: str = "Hyperparameter", ylabel: str = "Error", labels: list[str] = [], title: str = "Hyperparameter Vs Error"):
-    for i in range(len(y)):
-        plt.plot(x, y[i], color=['b', 'g', 'r', 'y', 'p'][i % 5], label=labels[i] if i < len(labels) else f"Hyperparameter {i}")
+
+    y = y[0] # get y out of the tuple
+
+    #where y is a c x p matrix, I think? c the number of different hps, p the number of pts per hp
+    # for i in range(len(y)):
+    #     print(i)
+    #     plt.plot(x, y[i], color=['b', 'g', 'r', 'y', 'p'][i % 5], label=labels[i] if i < len(labels) else f"Hyperparameter {i}")
+    plt.plot(x, y,  label=labels)
     plt.xlabel(xlabel)
     plt.ylabel(ylabel)
     plt.title(title)
-    if len(y) > 1:
-        plt.legend()
+    # if len(y) > 1:
+    #     plt.legend()
+    plt.legend()
     plt.show()
 
 def scale_min_max(X_train: np.ndarray, X_test: np.ndarray | None = None):
@@ -83,7 +90,7 @@ Y_COLUMNS = {
 }
 
 def read_from_json(path: str, y_cols: list[str] | set[str] = Y_COLUMNS, x_cols: list[str] | set[str] = X_COLUMNS, samples: int = 500) -> tuple[pd.DataFrame, pd.DataFrame]:
-    df = pd.read_json(path, orient="index").sample(n=samples, random_state=SEED)
+    df = pd.read_json(path, orient="index", dtype={'avg_grade':'float32'}).sample(n=samples, random_state=SEED)
     
     df['gender'] = df['gender'].map({"F": 0, "unknown": 1, "M": 2})
     df['year'] = df['year'].replace("unknown", 1)
